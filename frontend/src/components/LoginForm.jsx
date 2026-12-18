@@ -1,12 +1,10 @@
 import LoginLeftSide from "./LoginLeftSide";
 import { Link } from "react-router-dom";
-import {
-  ArrowLeftIcon,
-  EyeOffIcon,
-  EyeIcon,
-  Loader2Icon,
-} from "lucide-react";
+import { ArrowLeftIcon, EyeOffIcon, EyeIcon, Loader2Icon } from "lucide-react";
 import { useState } from "react";
+import axiosInstance from "../api/axiosInstance";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const LoginForm = ({ role, title, subtitle }) => {
   const [email, setEmail] = useState("");
@@ -14,9 +12,35 @@ const LoginForm = ({ role, title, subtitle }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await axiosInstance.post("/auth/login", {
+        email,
+        password,
+        role: role.toUpperCase(),
+      });
+
+      const { token, user } = response.data;
+
+      // Update authentication through AuthContext
+    login(user, token);
+
+    // Redirect after successful login
+    navigate("/dashboard");
+    
+    } catch (error) {
+      setError(error.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -25,7 +49,6 @@ const LoginForm = ({ role, title, subtitle }) => {
 
       <div className="w-full md:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16">
         <div className="w-full max-w-md">
-
           <Link
             to="/login"
             className="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors mb-10"
@@ -39,9 +62,7 @@ const LoginForm = ({ role, title, subtitle }) => {
               {title}
             </h1>
 
-            <p className="text-slate-500 text-lg">
-              {subtitle}
-            </p>
+            <p className="text-slate-500 text-lg">{subtitle}</p>
           </div>
 
           {error && (
@@ -51,7 +72,6 @@ const LoginForm = ({ role, title, subtitle }) => {
           )}
 
           <form className="space-y-6" onSubmit={handleSubmit}>
-
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 Email Address
@@ -101,13 +121,9 @@ const LoginForm = ({ role, title, subtitle }) => {
               disabled={loading}
               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-medium transition flex items-center justify-center gap-2 disabled:opacity-70"
             >
-              {loading && (
-                <Loader2Icon className="animate-spin" size={18} />
-              )}
-
+              {loading && <Loader2Icon className="animate-spin" size={18} />}
               Sign in
             </button>
-
           </form>
         </div>
       </div>

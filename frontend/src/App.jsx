@@ -1,7 +1,15 @@
 import { Toaster } from "react-hot-toast";
 import { Navigate, Route, Routes } from "react-router-dom";
+
 import LoginLanding from "./pages/LoginLanding";
 import LoginForm from "./components/LoginForm";
+import Layout from "./pages/Layout";
+import Dashboard from "./pages/Dashboard";
+// import Students from "./pages/Students";
+// import Settings from "./pages/Settings";
+// import Attendance from "./pages/Attendance";
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   return (
@@ -20,6 +28,17 @@ const App = () => {
           }
         />
         <Route
+          path="/login/trainer"
+          element={
+            <LoginForm
+              role="trainer"
+              title="Trainer Portal"
+              subtitle="Sign in to login as trainer"
+            />
+          }
+        />
+
+        <Route
           path="/login/student"
           element={
             <LoginForm
@@ -30,13 +49,15 @@ const App = () => {
           }
         />
 
-        {/* <Route element={<Layout />}>
-          <Route path="/dashboard" element={<DashBoard />} />
-          <Route path="/students" element={<Students />} />
-          <Route path="/settings" element={<Settings />} />
-        </Route> */}
-
-
+        <Route
+          element={
+            <ProtectedRoute allowedRoles={["ADMIN", "TRAINER", "STUDENT"]} />
+          }
+        >
+          <Route element={<Layout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+          </Route>
+        </Route>
 
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>

@@ -7,8 +7,8 @@ import { dummyEmployeeData, DEPARTMENTS } from "../assets/assets";
 import EmployeeForm from "../components/EmployeeForm";
 import api from "../api/axios";
 
-const Employees = () => {
-  const [employees, setEmployees] = useState([]);
+const Students = () => {
+  const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState("");
@@ -17,23 +17,18 @@ const Employees = () => {
   const [editEmployee, setEditEmployee] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const fetchEmployees = useCallback(async () => {
-    try {
-      const url = selectedDept
-        ? `/employees?department=${selectedDept}`
-        : "/employees";
-      const res = await api.get(url);
-      setEmployees(res.data);
-    } catch (error) {
-      console.error("failed to fetch error");
-    } finally {
+  const fetchStudents = useCallback(async () => {
+    setLoading(true);
+    setStudents(dummyStudentData);
+
+    setTimeout(() => {
       setLoading(false);
-    }
-  }, [selectedDept]);
+    }, 1000);
+  }, []);
 
   useEffect(() => {
-    fetchEmployees();
-  }, [fetchEmployees]);
+    fetchStudents();
+  }, []);
 
   const filtered = employees.filter((emp) =>
     `${emp.firstName} ${emp.lastName} ${emp.position}`
@@ -46,17 +41,17 @@ const Employees = () => {
       {/* header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-4xl font-bold text-slate-900">Employees</h1>
+          <h1 className="text-4xl font-bold text-slate-900">Students</h1>
 
-          <p className="text-slate-500 mt-2">Manage your team members</p>
+          <p className="text-slate-500 mt-2">Manage students in institute</p>
         </div>
 
         <button
-          onClick={() => setShowCreateModal(true)}
+          // onClick={() => setShowCreateModal(true)}
           className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl transition"
         >
           <Plus size={16} />
-          Add Employee
+          Add Student
         </button>
       </div>
 
@@ -64,9 +59,8 @@ const Employees = () => {
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row gap-4 mb-8">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-
           <input
-            placeholder="Search employees..."
+            placeholder="Search student..."
             className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setSearch(e.target.value)}
             value={search}
@@ -196,4 +190,4 @@ const Employees = () => {
   );
 };
 
-export default Employees;
+export default Students;

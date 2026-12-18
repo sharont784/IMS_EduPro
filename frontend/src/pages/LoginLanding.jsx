@@ -12,12 +12,19 @@ const LoginLanding = () => {
       icon: ShieldIcon,
     },
     {
+      to: "/login/trainer",
+      title: "Trainer Portal",
+      description:
+        "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsum, dignissimos",     
+      icon: UserIcon,
+    },
+    {
       to: "/login/student",
       title: "Student Portal",
       description:
         "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsum, dignissimos",     
       icon: UserIcon,
-    },
+    }
   ];
 
   return (
